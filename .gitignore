@@ -31,3 +31,6 @@ test_isa_atomic_fence
 # build output: never let a .d file show up as untracked
 build/
 *.bin
+test_display
+test_damage
+tests/pie_nested

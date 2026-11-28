@@ -7,7 +7,7 @@ AR      ?= ar
 SRC = src/wemu_cpu.c src/wemu_mem.c src/wemu_decode.c src/wemu_exec.c \
       src/wemu_sse.c src/wemu_string.c src/wemu_machine.c src/wemu_elf.c \
       src/wemu_x87.c src/wemu_exception.c src/wemu_usermode.c \
-      src/wemu_virtio.c
+      src/wemu_virtio.c src/wemu_display.c src/wemu_damage.c
 OBJ = $(SRC:.c=.o)
 TESTS = test_isa test_avx test_paging test_machine test_string test_cpuid \
         test_sse2 test_sse_shift_imm test_shufps test_packuswb test_pextrw test_pinsrw test_ps2_ports test_pushf test_invlpg test_sse_pd_conv test_fxsave test_serial_input test_pci_config test_virtio_mmio test_usermode test_shld test_x87 test_fcomi_flags test_divmul test_lock_atomics \
@@ -18,6 +18,7 @@ TESTS = test_isa test_avx test_paging test_machine test_string test_cpuid \
         test_usermode_mpk test_usermode_exec2 test_usermode_execfd \
         test_usermode_threadexec test_usermode_clone3 test_usermode_timer \
         test_usermode_nested test_btmem test_btimm test_string_diff test_rep_fault_restart test_flag_diff \
+        test_display test_damage \
         test_imul_flags test_rotate_flags test_group_ud test_highhalf_paging test_control_regs test_com2
 
 all: libwemu.a
